@@ -1,9 +1,4 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><p>Perfect — you’re essentially asking for a <strong>GitHub Wiki-style documentation page</strong> that’s <strong>highly detailed</strong>, <strong>internally structured</strong>, and <strong>source-linked</strong> (with URLs to AWS Docs, SDKs, etc.) so you can later refer to it while developing or teaching others.</p>
-<p>Here’s how I’ll format it:</p>
-<ul>
-<li>
+
 <p>GitHub Wiki structure (Markdown-based)</p>
 </li>
 <li>

@@ -1,299 +1,150 @@
 <html>
 <body>
-## Overview
+<!--StartFragment--><h1 data-start="371" data-end="421">AWS IoT Core – MQTT Integration (Complete Guide)</h1>
+<p data-start="423" data-end="671"><strong data-start="423" data-end="445">Reference Version:</strong> AWS IoT Core MQTT Integration using Paho MQTT and AWS IoT Device SDK<br data-start="514" data-end="517">
+<strong data-start="517" data-end="534">Last Updated:</strong> October 2025<br data-start="547" data-end="550">
+<strong data-start="550" data-end="564">Main Docs:</strong> <a data-start="565" data-end="671" class="decorated-link" rel="noopener" target="_new" href="https://docs.aws.amazon.com/iot/latest/developerguide/mqtt.html#mqtt-sdk">AWS IoT Developer Guide – MQTT<span aria-hidden="true" class="ms-0.5 inline-block align-middle leading-none"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" data-rtl-flip="" class="block h-[0.75em] w-[0.75em] stroke-current stroke-[0.75]"><path d="M14.3349 13.3301V6.60645L5.47065 15.4707C5.21095 15.7304 4.78895 15.7304 4.52925 15.4707C4.26955 15.211 4.26955 14.789 4.52925 14.5293L13.3935 5.66504H6.66011C6.29284 5.66504 5.99507 5.36727 5.99507 5C5.99507 4.63273 6.29284 4.33496 6.66011 4.33496H14.9999L15.1337 4.34863C15.4369 4.41057 15.665 4.67857 15.665 5V13.3301C15.6649 13.6973 15.3672 13.9951 14.9999 13.9951C14.6327 13.9951 14.335 13.6973 14.3349 13.3301Z"></path></svg></span></a></p>
+<hr data-start="673" data-end="676">
+<h2 data-start="678" data-end="689">Overview</h2>
+<p data-start="691" data-end="900">AWS IoT Core provides managed cloud services that connect IoT devices to other devices and AWS services.<br data-start="795" data-end="798">
+It acts as a <strong data-start="811" data-end="833">secure MQTT broker</strong> that routes messages between your devices and AWS cloud resources.</p>
+<p data-start="902" data-end="1013">📘 <strong data-start="905" data-end="914">Docs:</strong> <a data-start="915" data-end="1013" class="decorated-link cursor-pointer" rel="noopener" target="_new">What Is AWS IoT Core<span aria-hidden="true" class="ms-0.5 inline-block align-middle leading-none"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" data-rtl-flip="" class="block h-[0.75em] w-[0.75em] stroke-current stroke-[0.75]"><path d="M14.3349 13.3301V6.60645L5.47065 15.4707C5.21095 15.7304 4.78895 15.7304 4.52925 15.4707C4.26955 15.211 4.26955 14.789 4.52925 14.5293L13.3935 5.66504H6.66011C6.29284 5.66504 5.99507 5.36727 5.99507 5C5.99507 4.63273 6.29284 4.33496 6.66011 4.33496H14.9999L15.1337 4.34863C15.4369 4.41057 15.665 4.67857 15.665 5V13.3301C15.6649 13.6973 15.3672 13.9951 14.9999 13.9951C14.6327 13.9951 14.335 13.6973 14.3349 13.3301Z"></path></svg></span></a></p>
+<hr data-start="1015" data-end="1018">
+<h2 data-start="1020" data-end="1042">Supported Protocols</h2>
+<div class="_tableContainer_1rjym_1"><div tabindex="-1" class="group _tableWrapper_1rjym_13 flex w-fit flex-col-reverse">
+Protocol | Description | Use Case
+-- | -- | --
+MQTT | Lightweight publish/subscribe protocol | Sensor telemetry
+MQTT over WSS | MQTT over WebSockets | Browser or web apps
+HTTPS | REST interface | Low-frequency commands
 
-**AWS IoT Core** provides managed cloud services that connect IoT devices to other devices and AWS services.  
-It acts as a **secure MQTT broker** for your IoT network — handling message routing, authentication, and data integration with other AWS resources.
-
-**Official Documentation:**  
-- [AWS IoT Developer Guide](https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html)
-
----
-
-## Supported Protocols
-
-AWS IoT Core supports several IoT communication protocols optimized for low power and bandwidth.
-
-| Protocol | Description | Typical Use Case |
-|-----------|--------------|------------------|
-| **MQTT** | Lightweight, publish/subscribe protocol | IoT telemetry and event messages |
-| **MQTT over WSS** | MQTT tunneled over secure WebSockets | Browser or web-based clients |
-| **HTTPS** | RESTful API interface | Command-based operations or infrequent updates |
-
-**More Info:**  
-- [MQTT Protocol - AWS IoT Core](https://docs.aws.amazon.com/iot/latest/developerguide/mqtt.html)  
-- [MQTT over WebSocket](https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html#mqtt-wss)
-
----
-
-## Authentication and Device SDKs
-
-AWS IoT Core requires **mutual TLS (X.509 certificates)** for authentication.
-
-**Important Notes:**
-- Every device must have a unique **Client ID**
-- Secure communication over **TLS (port 8883)** or **WebSocket (port 443)**
-- Certificates managed via:  
-  `AWS IoT Console → Security → Certificates`
-
-**Documentation:**  
-- [Authentication in AWS IoT](https://docs.aws.amazon.com/iot/latest/developerguide/iot-security-identity.html)  
-- [AWS IoT Device SDKs](https://docs.aws.amazon.com/iot/latest/developerguide/iot-sdks.html)
-
----
-
-## AWS IoT Device SDK vs Paho MQTT
-
-| Library | Description | Ideal For |
-|----------|--------------|-----------|
-| **AWS IoT Device SDK (Python v2)** | Full-featured AWS SDK with MQTT5 support | Production applications |
-| **Paho MQTT** | Lightweight MQTT client | Local testing and gateway scripts |
-
-**References:**
-- [AWS IoT Device SDK for Python v2 (GitHub)](https://github.com/aws/aws-iot-device-sdk-python-v2)  
-- [Paho MQTT (PyPI)](https://pypi.org/project/paho-mqtt/#getting-started)  
-- [Paho MQTT (GitHub)](https://github.com/eclipse/paho.mqtt.python)
-
----
-
-## MQTT Basics
-
-MQTT uses a **publish-subscribe** model:
-
-| Term | Description |
-|------|--------------|
-| **Client** | Your device or app |
-| **Broker** | Message router (AWS IoT Core) |
-| **Topic** | A “channel” for messages |
-| **QoS** | Quality of Service level (0, 1, or 2) |
-
-[MQTT Concepts - AWS IoT](https://docs.aws.amazon.com/iot/latest/developerguide/mqtt.html#mqtt-topics)
-
----
-
-## Sessions in MQTT
-
-A **session** tracks:
-- Subscribed topics  
-- Pending messages (if QoS &gt; 0)  
-- Session state after disconnect  
-
-### Clean Session
-```python
-client.connect(broker, port, keepalive, clean_session=True)
-</code></pre>
-
-Option | Description
--- | --
-True | New session each time (no message persistence)
-False | Attempt to retain subscriptions and QoS messages
-
-
-<hr>
-<h2>Additional References</h2>
-<ul>
-<li>
-<p><a href="https://docs.aws.amazon.com/iot/latest/developerguide/index.html">AWS IoT Core Developer Guide</a></p>
+</div></div>
+<hr data-start="6834" data-end="6837">
+<h2 data-start="6839" data-end="6852">References</h2>
+<ul data-start="6854" data-end="7209">
+<li data-start="6854" data-end="6954">
+<p data-start="6856" data-end="6954"><a data-start="6856" data-end="6952" class="decorated-link cursor-pointer" rel="noopener" target="_new">AWS IoT Core Developer Guide<span aria-hidden="true" class="ms-0.5 inline-block align-middle leading-none"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" data-rtl-flip="" class="block h-[0.75em] w-[0.75em] stroke-current stroke-[0.75]"><path d="M14.3349 13.3301V6.60645L5.47065 15.4707C5.21095 15.7304 4.78895 15.7304 4.52925 15.4707C4.26955 15.211 4.26955 14.789 4.52925 14.5293L13.3935 5.66504H6.66011C6.29284 5.66504 5.99507 5.36727 5.99507 5C5.99507 4.63273 6.29284 4.33496 6.66011 4.33496H14.9999L15.1337 4.34863C15.4369 4.41057 15.665 4.67857 15.665 5V13.3301C15.6649 13.6973 15.3672 13.9951 14.9999 13.9951C14.6327 13.9951 14.335 13.6973 14.3349 13.3301Z"></path></svg></span></a></p>
 </li>
-<li>
-<p><a href="https://aws.github.io/aws-iot-device-sdk-python-v2/">AWS IoT Python SDK API Reference</a></p>
+<li data-start="6955" data-end="7046">
+<p data-start="6957" data-end="7046"><a data-start="6957" data-end="7044" class="decorated-link cursor-pointer" rel="noopener" target="_new">AWS IoT Python SDK API Reference<span aria-hidden="true" class="ms-0.5 inline-block align-middle leading-none"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" data-rtl-flip="" class="block h-[0.75em] w-[0.75em] stroke-current stroke-[0.75]"><path d="M14.3349 13.3301V6.60645L5.47065 15.4707C5.21095 15.7304 4.78895 15.7304 4.52925 15.4707C4.26955 15.211 4.26955 14.789 4.52925 14.5293L13.3935 5.66504H6.66011C6.29284 5.66504 5.99507 5.36727 5.99507 5C5.99507 4.63273 6.29284 4.33496 6.66011 4.33496H14.9999L15.1337 4.34863C15.4369 4.41057 15.665 4.67857 15.665 5V13.3301C15.6649 13.6973 15.3672 13.9951 14.9999 13.9951C14.6327 13.9951 14.335 13.6973 14.3349 13.3301Z"></path></svg></span></a></p>
 </li>
-<li>
-<p><a href="https://mqtt.org/documentation">MQTT.org Documentation</a></p>
+<li data-start="7047" data-end="7098">
+<p data-start="7049" data-end="7098"><a data-start="7049" data-end="7096" class="decorated-link cursor-pointer" rel="noopener" target="_new">MQTT.org Docs<span aria-hidden="true" class="ms-0.5 inline-block align-middle leading-none"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" data-rtl-flip="" class="block h-[0.75em] w-[0.75em] stroke-current stroke-[0.75]"><path d="M14.3349 13.3301V6.60645L5.47065 15.4707C5.21095 15.7304 4.78895 15.7304 4.52925 15.4707C4.26955 15.211 4.26955 14.789 4.52925 14.5293L13.3935 5.66504H6.66011C6.29284 5.66504 5.99507 5.36727 5.99507 5C5.99507 4.63273 6.29284 4.33496 6.66011 4.33496H14.9999L15.1337 4.34863C15.4369 4.41057 15.665 4.67857 15.665 5V13.3301C15.6649 13.6973 15.3672 13.9951 14.9999 13.9951C14.6327 13.9951 14.335 13.6973 14.3349 13.3301Z"></path></svg></span></a></p>
 </li>
-<li>
-<p><a href="https://www.eclipse.org/paho/index.php?page=clients/python/docs/index.php">Eclipse Paho Python Client Docs</a></p>
-</li>
-</ul>
-<hr>
-<h3>License</h3>
-<p>© 2025 — Educational use and documentation reference only.</p>
-<pre><code>
----
-
-Would you like me to clean this even further (like an official AWS-style **developer README**) — meaning: automatic table of contents, consistent formatting, and section numbering (e.g., `1. Overview`, `2. Setup`, `3. Example Code`)? That format is ideal if you plan to publish this in your GitHub repo or portfolio.
-</code></pre></body></html><!--EndFragment-->
+<li data-start="7099" data-end="7209">
+<p data-start="7101" data-end="7209"><a data-start="7101" data-end="7209" class="decorated-link cursor-pointer" rel="noopener" target="_new">Eclipse Paho Python Client Docs</a></p></li></ul><!--EndFragment-->
 </body>
-</html>Got it — you want this written in **normal GitHub README.md format (Markdown)**, **not wiki-style HTML or sidebar files**.
-So: one clean, structured `README.md` file you can drop straight into a GitHub repo — formatted like official documentation, fully Markdown-based, with links and code blocks rendered correctly.
+</html>AWS IoT Core – MQTT Integration (Complete Guide)
 
-Here’s your final version 👇
+Reference Version: AWS IoT Core MQTT Integration using Paho MQTT and AWS IoT Device SDK
+Last Updated: October 2025
+Main Docs: [AWS IoT Developer Guide – MQTT](https://docs.aws.amazon.com/iot/latest/developerguide/mqtt.html#mqtt-sdk)
 
----
+Overview
 
-````markdown
-# AWS IoT Core - MQTT Integration (Complete Guide)
+AWS IoT Core provides managed cloud services that connect IoT devices to other devices and AWS services.
+It acts as a secure MQTT broker that routes messages between your devices and AWS cloud resources.
 
-> **Reference Version:** AWS IoT Core MQTT Integration using Paho MQTT and AWS IoT Device SDK  
-> **Last Updated:** October 2025  
-> **Main Documentation:** [AWS IoT Developer Guide - MQTT](https://docs.aws.amazon.com/iot/latest/developerguide/mqtt.html#mqtt-sdk)
+📘 Docs: What Is AWS IoT Core
 
----
+Supported Protocols
+Protocol	Description	Use Case
+MQTT	Lightweight publish/subscribe protocol	Sensor telemetry
+MQTT over WSS	MQTT over WebSockets	Browser or web apps
+HTTPS	REST interface	Low-frequency commands
 
-## Overview
+📘 Docs:
 
-**AWS IoT Core** provides managed cloud services that connect IoT devices to other devices and AWS services.  
-It acts as a **secure MQTT broker** for your IoT network — handling message routing, authentication, and data integration with other AWS resources.
+[MQTT Protocol – AWS IoT Core](https://docs.aws.amazon.com/iot/latest/developerguide/mqtt.html)
 
-**Official Documentation:**  
-- [AWS IoT Developer Guide](https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html)
+MQTT over WebSocket
 
----
+Authentication & Device SDKs
 
-## Supported Protocols
+Each device authenticates with X.509 certificates over TLS (8883) or WebSocket (443).
+Certificates are created and managed in the AWS IoT Console → Security → Certificates.
 
-AWS IoT Core supports several IoT communication protocols optimized for low power and bandwidth.
+📘 Docs:
 
-| Protocol | Description | Typical Use Case |
-|-----------|--------------|------------------|
-| **MQTT** | Lightweight, publish/subscribe protocol | IoT telemetry and event messages |
-| **MQTT over WSS** | MQTT tunneled over secure WebSockets | Browser or web-based clients |
-| **HTTPS** | RESTful API interface | Command-based operations or infrequent updates |
+IoT Authentication
 
-**More Info:**  
-- [MQTT Protocol - AWS IoT Core](https://docs.aws.amazon.com/iot/latest/developerguide/mqtt.html)  
-- [MQTT over WebSocket](https://docs.aws.amazon.com/iot/latest/developerguide/protocols.html#mqtt-wss)
+AWS IoT Device SDKs
 
----
+AWS IoT SDK vs Paho MQTT
+Library	Description	Best For
+AWS IoT Device SDK v2	Full AWS SDK with MQTT 5 support	Production
+Paho MQTT	Lightweight client	Prototyping & gateways
 
-## Authentication and Device SDKs
+📘 Refs:
 
-AWS IoT Core requires **mutual TLS (X.509 certificates)** for authentication.
+[AWS IoT Device SDK Python v2 (GitHub)](https://github.com/aws/aws-iot-device-sdk-python-v2)
 
-✅ **Important Notes:**
-- Every device must have a unique **Client ID**
-- Secure communication over **TLS (port 8883)** or **WebSocket (port 443)**
-- Certificates managed via:  
-  `AWS IoT Console → Security → Certificates`
+[Paho MQTT (PyPI)](https://pypi.org/project/paho-mqtt/#getting-started)
 
-📘 **Documentation:**  
-- [Authentication in AWS IoT](https://docs.aws.amazon.com/iot/latest/developerguide/iot-security-identity.html)  
-- [AWS IoT Device SDKs](https://docs.aws.amazon.com/iot/latest/developerguide/iot-sdks.html)
+MQTT Basics
+Term	Meaning
+Client	Device or script
+Broker	Message router (AWS IoT Core)
+Topic	Channel for messages
+QoS	Delivery guarantee (0, 1, 2)
 
----
+📘 [MQTT Concepts](https://docs.aws.amazon.com/iot/latest/developerguide/mqtt.html#mqtt-topics)
 
-## AWS IoT Device SDK vs Paho MQTT
-
-| Library | Description | Ideal For |
-|----------|--------------|-----------|
-| **AWS IoT Device SDK (Python v2)** | Full-featured AWS SDK with MQTT5 support | Production applications |
-| **Paho MQTT** | Lightweight MQTT client | Local testing and gateway scripts |
-
-📘 **References:**
-- [AWS IoT Device SDK for Python v2 (GitHub)](https://github.com/aws/aws-iot-device-sdk-python-v2)  
-- [Paho MQTT (PyPI)](https://pypi.org/project/paho-mqtt/#getting-started)  
-- [Paho MQTT (GitHub)](https://github.com/eclipse/paho.mqtt.python)
-
----
-
-## MQTT Basics
-
-MQTT uses a **publish-subscribe** model:
-
-| Term | Description |
-|------|--------------|
-| **Client** | Your device or app |
-| **Broker** | Message router (AWS IoT Core) |
-| **Topic** | A “channel” for messages |
-| **QoS** | Quality of Service level (0, 1, or 2) |
-
-📘 [MQTT Concepts - AWS IoT](https://docs.aws.amazon.com/iot/latest/developerguide/mqtt.html#mqtt-topics)
-
----
-
-## Sessions in MQTT
-
-A **session** tracks:
-- Subscribed topics  
-- Pending messages (if QoS > 0)  
-- Session state after disconnect  
-
-### Clean Session
-```python
+Sessions in MQTT
 client.connect(broker, port, keepalive, clean_session=True)
-````
 
-| Option  | Description                                      |
-| ------- | ------------------------------------------------ |
-| `True`  | New session each time (no message persistence)   |
-| `False` | Attempt to retain subscriptions and QoS messages |
+clean_session	Effect
+True	Fresh session each time
+False	Persist subscriptions (limited support)
 
-📘 [[MQTT Session Persistence](https://docs.aws.amazon.com/iot/latest/developerguide/mqtt.html#mqtt-session-persistence)](https://docs.aws.amazon.com/iot/latest/developerguide/mqtt.html#mqtt-session-persistence)
+📘 [Session Persistence](https://docs.aws.amazon.com/iot/latest/developerguide/mqtt.html#mqtt-session-persistence)
 
----
-
-## Callbacks Explained
-
-Callbacks are **functions triggered automatically** when specific MQTT events occur.
-
-### Example:
-
-```python
+Callbacks
 def on_connect(client, userdata, flags, rc):
-    print(f"Connected with result code {rc}")
+    print(f"Connected: {rc}")
     client.subscribe("$SYS/#")
 
 def on_message(client, userdata, msg):
-    print(f"Received: {msg.topic} → {msg.payload.decode()}")
-```
+    print(f"{msg.topic} → {msg.payload.decode()}")
 
-| Callback        | Trigger                       | Purpose             |
-| --------------- | ----------------------------- | ------------------- |
-| `on_connect`    | Broker connection established | Subscribe to topics |
-| `on_message`    | Message received              | Process data        |
-| `on_disconnect` | Connection lost               | Reconnect handling  |
+Callback	Trigger	Purpose
+on_connect	Connection established	Subscribe
+on_message	Message received	Handle data
+on_disconnect	Lost connection	Retry
 
-📘 [[Paho MQTT Callbacks](https://www.eclipse.org/paho/index.php?page=clients/python/docs/index.php#callbacks)](https://www.eclipse.org/paho/index.php?page=clients/python/docs/index.php#callbacks)
+📘 Paho Callbacks
 
----
+Publish / Subscribe Flow
 
-## Publish and Subscribe Flow
+Device subscribes to a topic
 
-1. Device subscribes to a topic
-2. Another client publishes to that topic
-3. Broker routes message to all subscribers
-4. `on_message()` executes automatically
+Another device publishes
 
-### Example:
+Broker routes
 
-```python
+on_message() fires
+
 client.publish("arduino/buttons", json.dumps({"button": "pressed"}))
-```
 
-📘 [[AWS IoT Topics & Message Broker](https://docs.aws.amazon.com/iot/latest/developerguide/topics.html)](https://docs.aws.amazon.com/iot/latest/developerguide/topics.html)
 
----
+📘 Topics & Broker
 
-## AWS IoT Setup Steps
+AWS IoT Setup Steps
 
-1. **Create a Thing**
-   → AWS IoT Console → *Manage → Things → Create Thing*
-2. **Download Certificates**
+Create Thing – Console → Manage → Things → Create thing
 
-   * Private key
-   * Public key
-   * Device certificate
-   * Amazon Root CA 1
-3. **Create and Attach a Policy**
+Download Certs – Private key, Public key, Device cert, Root CA 1
 
-   * Allow `iot:Connect`, `iot:Publish`, `iot:Subscribe`, `iot:Receive`
-4. **Locate Your Endpoint**
-   → *Settings → Device data endpoint*
+Create Policy – Allow iot:Connect, iot:Publish, iot:Subscribe, iot:Receive
 
-📘 [[Register a Thing](https://docs.aws.amazon.com/iot/latest/developerguide/register-device.html)](https://docs.aws.amazon.com/iot/latest/developerguide/register-device.html)
-📘 [[AWS IoT Policies](https://docs.aws.amazon.com/iot/latest/developerguide/iot-policies.html)](https://docs.aws.amazon.com/iot/latest/developerguide/iot-policies.html)
+Note Endpoint – Settings → Device data endpoint
 
----
+📘 Register a Thing
 
-## Python Serial-to-MQTT Gateway Example
+📘 IoT Policies
 
-This script reads serial data (e.g., from Arduino) and publishes it to AWS IoT Core using MQTT over TLS.
-
-```python
-import serial
-import time
-import json
-import ssl
+Python Serial-to-MQTT Gateway Example
+import serial, time, json, ssl
 from paho.mqtt import client as mqtt
 
 AWS_IOT_ENDPOINT = "your-endpoint.amazonaws.com"
@@ -309,103 +160,65 @@ ser = serial.Serial('COM6', 9600, timeout=1)
 time.sleep(2)
 
 def on_connect(client, userdata, flags, rc, properties=None):
-    print(f"Connected to AWS IoT with result code {rc}")
+    print(f"Connected: {rc}")
     client.subscribe(TOPIC)
 
 def on_message(client, userdata, msg):
-    print(f"Received: {msg.topic} -> {msg.payload.decode()}")
+    print(f"{msg.topic} → {msg.payload.decode()}")
 
 client = mqtt.Client(client_id=THING_NAME, protocol=mqtt.MQTTv311)
-client.tls_set(ca_certs=CA_PATH, certfile=CERT_PATH, keyfile=KEY_PATH, tls_version=ssl.PROTOCOL_TLSv1_2)
+client.tls_set(CA_PATH, CERT_PATH, KEY_PATH, tls_version=ssl.PROTOCOL_TLSv1_2)
 client.on_connect = on_connect
 client.on_message = on_message
 
-print("Connecting to AWS IoT Core...")
 client.connect(AWS_IOT_ENDPOINT, PORT, keepalive=60)
 client.loop_start()
 
 while True:
     if ser.in_waiting > 0:
-        line = ser.readline().decode('utf-8').strip()
+        line = ser.readline().decode().strip()
         if line:
             try:
                 data = json.loads(line)
                 print("Publishing:", data)
                 client.publish(TOPIC, json.dumps(data))
             except json.JSONDecodeError:
-                print("Malformed JSON:", line)
-```
+                print("Bad JSON:", line)
 
-📘 **Official AWS Example:**
-[[PubSub Sample - AWS IoT Device SDK for Python v2](https://github.com/aws/aws-iot-device-sdk-python-v2/blob/main/samples/pubsub.py)](https://github.com/aws/aws-iot-device-sdk-python-v2/blob/main/samples/pubsub.py)
 
----
+📘 [PubSub Sample – AWS SDK Python v2](https://github.com/aws/aws-iot-device-sdk-python-v2/blob/main/samples/pubsub.py)
 
-## Typical Architecture Flow
+Typical Architecture
+[Arduino] → [Python Gateway (Serial → MQTT)] → [AWS IoT Core] → [IoT Rule] → [DB / Dashboard]
 
-```
-[Arduino] → [Python Gateway (Serial → MQTT)] → [AWS IoT Core] → [IoT Rule] → [Database / Dashboard]
-```
 
-**Use Case:**
+📘 Rules Engine
 
-* Arduino collects sensor data
-* Python gateway sends data to AWS IoT Core
-* IoT Rules route data to DynamoDB, Lambda, S3, or visualization tools
+📘 DynamoDB Integration
 
-📘 [[AWS IoT Rules Engine](https://docs.aws.amazon.com/iot/latest/developerguide/iot-rules.html)](https://docs.aws.amazon.com/iot/latest/developerguide/iot-rules.html)
-📘 [[DynamoDB Integration](https://docs.aws.amazon.com/iot/latest/developerguide/iot-ddb-rule.html)](https://docs.aws.amazon.com/iot/latest/developerguide/iot-ddb-rule.html)
-
----
-
-## Local Testing (Paho MQTT)
-
-Install dependencies:
-
-```bash
+Local Testing (Paho MQTT)
 pip install paho-mqtt pyserial
-```
 
-Connect to a public MQTT broker:
-
-```python
 from paho.mqtt import client as mqtt
 client = mqtt.Client("TestClient")
 client.connect("test.mosquitto.org", 1883, 60)
 client.publish("test/topic", "Hello MQTT!")
-```
 
-📘 [[Paho MQTT - Getting Started](https://pypi.org/project/paho-mqtt/#getting-started)](https://pypi.org/project/paho-mqtt/#getting-started)
 
----
+[Paho MQTT Getting Started](https://pypi.org/project/paho-mqtt/#getting-started)
 
-## Troubleshooting
+Troubleshooting
+Issue	Cause	Fix
+not authorized	Bad certs/policy	Re-create policy & certs
+SSL handshake failed	Wrong Root CA	Use AmazonRootCA1.pem
+No messages	Topic typo	Match topic names
+JSON error	Bad serial data	Validate input
+References
 
-| Issue                                | Common Cause                    | Solution                         |
-| ------------------------------------ | ------------------------------- | -------------------------------- |
-| `Connection Refused: not authorized` | Invalid credentials or endpoint | Re-check certs and policy        |
-| `SSL handshake failed`               | Incorrect Root CA path          | Use official `AmazonRootCA1.pem` |
-| No messages received                 | Topic mismatch                  | Verify topic names               |
-| JSON decode error                    | Bad serial input                | Validate and clean serial data   |
+AWS IoT Core Developer Guide
 
----
+AWS IoT Python SDK API Reference
 
-## Additional References
+MQTT.org Docs
 
-* [[AWS IoT Core Developer Guide](https://docs.aws.amazon.com/iot/latest/developerguide/index.html)](https://docs.aws.amazon.com/iot/latest/developerguide/index.html)
-* [[AWS IoT Python SDK API Reference](https://aws.github.io/aws-iot-device-sdk-python-v2/)](https://aws.github.io/aws-iot-device-sdk-python-v2/)
-* [[MQTT.org Documentation](https://mqtt.org/documentation)](https://mqtt.org/documentation)
-* [[Eclipse Paho Python Client Docs](https://www.eclipse.org/paho/index.php?page=clients/python/docs/index.php)](https://www.eclipse.org/paho/index.php?page=clients/python/docs/index.php)
-
----
-
-### License
-
-© 2025 — Educational use and documentation reference only.
-
-```
-
----
-
-Would you like me to clean this even further (like an official AWS-style **developer README**) — meaning: automatic table of contents, consistent formatting, and section numbering (e.g., `1. Overview`, `2. Setup`, `3. Example Code`)? That format is ideal if you plan to publish this in your GitHub repo or portfolio.
-```
+Eclipse Paho Python Client Docs

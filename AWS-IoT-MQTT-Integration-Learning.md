@@ -1,14 +1,5 @@
 <html>
 <body>
-<hr>
-<pre><code class="language-markdown"># AWS IoT Core - MQTT Integration (Complete Guide)
-
-&gt; **Reference Version:** AWS IoT Core MQTT Integration using Paho MQTT and AWS IoT Device SDK  
-&gt; **Last Updated:** October 2025  
-&gt; **Main Documentation:** [AWS IoT Developer Guide - MQTT](https://docs.aws.amazon.com/iot/latest/developerguide/mqtt.html#mqtt-sdk)
-
----
-
 ## Overview
 
 **AWS IoT Core** provides managed cloud services that connect IoT devices to other devices and AWS services.  

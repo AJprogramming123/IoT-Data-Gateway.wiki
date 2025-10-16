@@ -1,20 +1,3 @@
-
-<p>GitHub Wiki structure (Markdown-based)</p>
-</li>
-<li>
-<p>Section headers with links</p>
-</li>
-<li>
-<p>Code snippets formatted correctly</p>
-</li>
-<li>
-<p>Commentary and inline explanation</p>
-</li>
-<li>
-<p>Official doc and SDK URLs for every topic</p>
-</li>
-</ul>
-<hr>
 <h1><strong>AWS IoT Core - MQTT Integration (Full Wiki Notes)</strong></h1>
 <blockquote>
 <p><strong>Reference Version:</strong> AWS IoT Core MQTT Integration — using Paho MQTT and AWS IoT Device SDK<br>

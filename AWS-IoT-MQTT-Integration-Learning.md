@@ -239,16 +239,5 @@ If you’re not using AWS SDK yet, you can also test with **Paho MQTT** (same pr
 
 ---
 
-## 🔍 Next Steps (Future Expansion)
-
-* [ ] Add **AWS IoT Rule** to forward messages → DynamoDB or Lambda
-* [ ] Visualize in **AWS QuickSight** or **Grafana Cloud**
-* [ ] Implement **QoS 1** for guaranteed delivery
-* [ ] Add **offline buffer** (store messages if no Internet)
-* [ ] Implement **AWS IoT Device Shadow** for device state persistence
-* [ ] Expand with **multiple sensors** or **ESP32 Wi-Fi MQTT**
-
----
-
 Would you like me to add an **“Arduino side code”** section next (showing how to send button JSON via Serial to this Python gateway)?
 That would complete the end-to-end pipeline for your notes.
